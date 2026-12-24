@@ -1,0 +1,120 @@
+.studio-trust {
+  padding-block: clamp(4.5rem, 8.5vw, 7.5rem);
+}
+
+.studio-trust__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.studio-trust__media {
+  position: relative;
+  aspect-ratio: 4 / 4.4;
+  border-radius: var(--radius-card-lg);
+  overflow: hidden;
+  background-color: var(--color-surface-light);
+}
+
+.studio-trust__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.studio-trust__badge {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.studio-trust__badge-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.studio-trust__badge-role {
+  font-size: 12px;
+  color: var(--color-muted-footer);
+}
+
+.studio-trust__eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted-footer);
+  margin-bottom: 12px;
+}
+
+.studio-trust__headline {
+  color: var(--color-text);
+}
+
+.studio-trust__copy {
+  margin-top: 18px;
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: rgba(32, 32, 32, 0.78);
+  max-width: 540px;
+}
+
+.studio-trust__metrics {
+  margin-top: 32px;
+  padding-block: 24px;
+  border-top: 1px solid rgba(32, 32, 32, 0.1);
+  border-bottom: 1px solid rgba(32, 32, 32, 0.1);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.studio-trust__metric {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.studio-trust__metric-val {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.2vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.6px;
+  color: var(--color-text);
+}
+
+.studio-trust__metric-label {
+  font-size: 13px;
+  color: var(--color-muted-footer);
+}
+
+.studio-trust__actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pill-btn--outline {
+  border: 1px solid rgba(32, 32, 32, 0.18);
+  color: var(--color-text);
+}
+
+.pill-btn--outline:hover {
+  background-color: var(--color-surface-light);
+}
+
+@media (max-width: 900px) {
+  .studio-trust__grid {
+    grid-template-columns: 1fr;
+  }
+}

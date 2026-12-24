@@ -1,0 +1,162 @@
+.spatial-3d {
+  padding-block: clamp(4.5rem, 8.5vw, 7.5rem);
+  background-color: var(--color-surface-light);
+  overflow: hidden;
+}
+
+.spatial-3d__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.spatial-3d__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted-footer);
+  margin-bottom: 10px;
+}
+
+.spatial-3d__title {
+  color: var(--color-text);
+  max-width: 560px;
+}
+
+.spatial-3d__controls {
+  display: flex;
+  gap: 8px;
+}
+
+.spatial-3d__stage {
+  position: relative;
+  height: clamp(340px, 46vw, 490px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.spatial-3d__card {
+  position: absolute;
+  width: min(560px, 78vw);
+  aspect-ratio: 16 / 10.5;
+  border-radius: var(--radius-card-lg);
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--color-surface-dark);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.22);
+  transition:
+    transform 0.65s var(--ease-editorial),
+    opacity 0.55s var(--ease-editorial),
+    box-shadow 0.45s var(--ease-editorial);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.spatial-3d__card.is-active {
+  transition:
+    transform 0.14s ease-out,
+    opacity 0.45s var(--ease-editorial),
+    box-shadow 0.45s var(--ease-editorial);
+  box-shadow: 0 38px 90px rgba(0, 0, 0, 0.34);
+}
+
+.spatial-3d__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.spatial-3d__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.spatial-3d__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spatial-3d__meta {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 20px;
+  z-index: 3;
+  color: var(--color-white);
+  transform: translateZ(28px);
+}
+
+.spatial-3d__cat {
+  display: inline-block;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 4px;
+}
+
+.spatial-3d__name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.spatial-3d__name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.4px;
+}
+
+.spatial-3d__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--color-text);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.spatial-3d__loc {
+  margin-top: 2px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.spatial-3d__hint {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-muted-footer);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spatial-3d__card,
+  .spatial-3d__card.is-active {
+    transition: none;
+  }
+}

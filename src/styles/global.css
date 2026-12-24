@@ -1,0 +1,185 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-canvas);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  letter-spacing: -0.3px;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a {
+  font-family: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Signature Two-Tone Editorial Statement (Serif + Bold Sans) */
+.editorial-statement {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--text-display-serif);
+  line-height: var(--leading-display-serif);
+  letter-spacing: -1.2px;
+}
+
+.editorial-statement strong {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--text-display-sans);
+  line-height: var(--leading-display-sans);
+  letter-spacing: -1.2px;
+}
+
+/* Pill Buttons */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  line-height: 16.8px;
+  font-weight: 400;
+  transition:
+    background-color 0.25s var(--ease-editorial),
+    transform 0.25s var(--ease-editorial),
+    opacity 0.25s var(--ease-editorial);
+}
+
+.pill-btn--primary {
+  background-color: var(--color-primary-action);
+  color: var(--color-white);
+}
+
+.pill-btn--primary:hover {
+  background-color: var(--color-primary-action-hover);
+  transform: translateY(-1px);
+}
+
+.pill-btn--translucent {
+  background-color: var(--color-pill-translucent);
+  color: var(--color-white);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.pill-btn--translucent:hover {
+  background-color: rgba(127, 127, 118, 0.5);
+}
+
+.pill-btn--light {
+  background-color: var(--color-white);
+  color: var(--color-text);
+}
+
+.pill-btn--light:hover {
+  background-color: var(--color-surface-light);
+  transform: translateY(-1px);
+}
+
+/* Scroll Reveal & Clean Page Transitions */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.8s var(--ease-editorial),
+    transform 0.8s var(--ease-editorial);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition {
+  animation: pageEnter 0.6s var(--ease-editorial) both;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.stagger-card {
+  animation: pageEnter 0.65s var(--ease-editorial) both;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--max-width-content);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+/* Horizontal Marquee Animation */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
